@@ -1,6 +1,8 @@
 # DataFlow-CV
 
 > 🌊 **模型以外的事,我们来做。** 分析、转换、可视化、评估 —— 一个 CLI 搞定所有 CV 数据处理。
+>
+> 真值标注与模型预测都能处理,命令行或 Python API 任选。
 
 <p align="center">
   <a href="https://pypi.org/project/dataflow-cv/"><img src="https://img.shields.io/pypi/v/dataflow-cv.svg" alt="PyPI"></a>
@@ -17,7 +19,7 @@
   <img src="https://img.shields.io/badge/COCO-.json-e74c3c?style=flat-square" alt="COCO">
 </p>
 
-DataFlow-CV 是一个计算机视觉数据集处理库 —— 在 YOLO、LabelMe 和 COCO 三种格式之间,对检测、分割与姿态(关键点)标注进行分析、转换、可视化和评估。真实标注与模型预测文件均支持,可通过 CLI 或 Python API 使用。
+DataFlow-CV 是一个计算机视觉数据集处理库 —— 在 YOLO、LabelMe 和 COCO 三种格式之间,对检测、分割与姿态(关键点)标注进行分析、转换、可视化和评估。
 
 | | | |
 |:---|:---|:---|
