@@ -69,7 +69,7 @@ handler = CocoAnnotationHandler(annotation_file="anno.json", do_rle=False)
 |---------|----------|------|
 | `YoloAnnotationHandler` | `(label_dir, class_file, image_dir=None, pose=False, strict_mode=True, **kwargs)` | `prediction=True`(经 kwargs)解析预测行(多一个 confidence token) |
 | `LabelMeAnnotationHandler` | `(label_dir, class_file=None, kpts_config=None, strict_mode=True, **kwargs)` | 姿态约定 = `point` shapes + 共用 `group_id` 的 `rectangle` |
-| `CocoAnnotationHandler` | `(annotation_file, do_rle=False, prediction=False, strict_mode=True, **kwargs)` | `prediction=True` → `write()` 输出纯 JSON 列表(Variant B) |
+| `CocoAnnotationHandler` | `(annotation_file, do_rle=None, prediction=False, strict_mode=True, **kwargs)` | `prediction=True` → `write()` 输出纯 JSON 列表(Variant B) |
 
 每个 handler 还提供 `write()`(批量)、`write_one()`(单图;COCO 抛
 `NotImplementedError`)、`validate()` 与 `iter_images()`(流式)。

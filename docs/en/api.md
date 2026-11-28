@@ -71,7 +71,7 @@ handler = CocoAnnotationHandler(annotation_file="anno.json", do_rle=False)
 |---------|-------------|-------|
 | `YoloAnnotationHandler` | `(label_dir, class_file, image_dir=None, pose=False, strict_mode=True, **kwargs)` | `prediction=True` (via kwargs) parses prediction rows (extra confidence token) |
 | `LabelMeAnnotationHandler` | `(label_dir, class_file=None, kpts_config=None, strict_mode=True, **kwargs)` | Pose = `point` shapes + a `rectangle` sharing a `group_id` |
-| `CocoAnnotationHandler` | `(annotation_file, do_rle=False, prediction=False, strict_mode=True, **kwargs)` | `prediction=True` → `write()` outputs a plain JSON list (Variant B) |
+| `CocoAnnotationHandler` | `(annotation_file, do_rle=None, prediction=False, strict_mode=True, **kwargs)` | `prediction=True` → `write()` outputs a plain JSON list (Variant B) |
 
 Each handler also provides `write()` (batch), `write_one()` (per image; COCO
 raises `NotImplementedError`), `validate()`, and `iter_images()` (streaming).
