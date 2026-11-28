@@ -1,7 +1,10 @@
 # Python API Reference
 
-> dataflow-cv v3.6 — the Python API mirrors every CLI capability. Examples assume
+> dataflow-cv v4.0 — the Python API mirrors every CLI capability. Examples assume
 > an editable or PyPI install (`pip install dataflow-cv`).
+>
+> This file is the public API contract: the dataflow-cv skill derives its Python
+> API section from it. Keep signatures in sync with the code.
 
 ## Overview
 

@@ -1,7 +1,10 @@
 # Python API 参考
 
-> dataflow-cv v3.6 —— Python API 与 CLI 能力一一对应。示例假设已安装
+> dataflow-cv v4.0 —— Python API 与 CLI 能力一一对应。示例假设已安装
 > (`pip install dataflow-cv`)。
+>
+> 本文件是 public API 契约:dataflow-cv skill 的 Python API 一节以此为来源。
+> 请保持签名与代码一致。
 
 ## 概览
 

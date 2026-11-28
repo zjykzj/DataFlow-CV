@@ -131,6 +131,18 @@ specs/
 1. **Invoke `/maestro:spec` before any edit to `specs/` files** — if the plugin is installed, the methodology must be loaded before touching spec content; without it, apply the rules below directly.
 2. **Spec-first ordering**: any feat/fix that affects a contract documented in `specs/` must (a) update the affected spec to the target state **before** implementing, (b) verify the implementation against the spec **after** coding (conformance check), and (c) list the affected spec files in the commit body.
 
+### dataflow-cv Skill: Public Surface & Rebase Procedure
+
+The dataflow-cv skill (claude-skills repo) documents only the **public surface** — internal implementation details (handler state, converter internals) never flow in; only user-visible behavior does. Authoritative sources per layer:
+
+| Layer | Authoritative source |
+|-------|---------------------|
+| CLI structure (tree, flags) | `dataflow-cv <group> --help` runtime output |
+| Python API structure | `__all__` in `dataflow/__init__.py` + each module's `__init__.py` |
+| Behavior contracts (coords, validation, exit codes, metrics) | `specs/` + `docs/en|zh/` user manual |
+
+**Skill rebase procedure** (every release that changes the CLI/API surface): ① run each group's `--help` to capture the real tree/flags → ② diff the skill's Python API section against the `__all__` exports → ③ walk CHANGELOG feat/fix entries into the behavior layer → ④ spot-check `docs/api.md` signatures against the code, writing drift back into the docs.
+
 ## Maestro Configuration
 
 {{AI_MODEL_NAME}} = deepseek-v4-pro[1m]
@@ -592,4 +604,4 @@ Test data lives in `assets/test_data/`, organized by format (det/seg) and annota
 41. **Evaluate `validate_inputs` raises with all errors**: All validation errors collected and raised together via `ValueError("\n".join(errors))`. `evaluate()` catches this and splits into individual `result.errors` entries — all problems visible in log and programmatic output.
 42. **Deleted exception classes**: `ParameterError`, `OutputError`, `SystemError` no longer exist. Use `InputError` (exit 2) and `RuntimeCLIError` (exit 4).
 43. **Auto-generated class files cleaned up at exit**: `_auto_generate_class_file()` registers temp `classes.txt` for cleanup via `atexit`. Do not add manual cleanup in callers.
-44. **dataflow-cv skill version sync after release**: after each release that changes the CLI/API surface, sync the pinned version in the Step 0 gate of `plugins/dataflow/skills/dataflow-cv/SKILL.md` (claude-skills repo — the skill pins major.minor, patch tolerated; bump `plugins/dataflow/.claude-plugin/plugin.json` to match), and mirror any API changes into `docs/en/api.md` + `docs/zh/api.md` (both are user-facing API references that must stay current).
+44. **dataflow-cv skill version sync after release**: after each release that changes the CLI/API surface, sync the pinned version in the Step 0 gate of `plugins/dataflow/skills/dataflow-cv/SKILL.md` (claude-skills repo — the skill pins major.minor, patch tolerated; bump `plugins/dataflow/.claude-plugin/plugin.json` to match), and mirror any API changes into `docs/en/api.md` + `docs/zh/api.md` (both are user-facing API references that must stay current); public-surface sources and the rebase procedure live in the Specifications section.
