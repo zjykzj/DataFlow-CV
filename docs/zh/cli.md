@@ -1,6 +1,6 @@
 # CLI 参考
 
-> dataflow-cv v3.6 —— 完整命令清单。[README](../../README.zh-CN.md) 展示最常见
+> dataflow-cv v4.0 —— 完整命令清单。[README](../../README.zh-CN.md) 展示最常见
 > 命令;本页记录每个子命令与全部选项。
 
 ## 命令树

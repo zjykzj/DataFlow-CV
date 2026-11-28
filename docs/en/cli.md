@@ -1,6 +1,6 @@
 # CLI Reference
 
-> dataflow-cv v3.6 — the complete command inventory. The [README](../../README.md)
+> dataflow-cv v4.0 — the complete command inventory. The [README](../../README.md)
 > shows the most common commands; this page documents every subcommand and option.
 
 ## Command Tree
