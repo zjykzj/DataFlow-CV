@@ -31,6 +31,16 @@ DataFlow-CV is a computer vision dataset processing library for dataset analysis
 
 The project follows a modular architecture with clear separation between format handlers, analysers, converters, visualizers, evaluators, and utilities. Each handler stores coordinates in its format's native representation — see `DatasetAnnotations.format` to determine coordinate semantics.
 
+## Public Surface
+
+The public surface defines what is **user-visible** — it determines which changes enter CHANGELOG and how they affect semver (commit & release skills read this section):
+
+- **CLI**: the `dataflow-cv` command tree, subcommands, and options (`dataflow/cli/`)
+- **Python API**: names exported in `__all__` of `dataflow/__init__.py` and each submodule's `__init__.py` (`label` / `analyse` / `convert` / `visualize` / `evaluate` / `util`)
+- **Behavior contracts**: format / metric / interface contracts in `specs/` and the user manual `docs/en|zh/`
+
+Everything else is **internal** (handler internals, converter state, private helpers, log formatting) — internal changes do not enter CHANGELOG and do not affect semver.
+
 ## Specifications
 
 The `specs/` directory contains the **canonical specifications** — the single source of truth for SDD Agent development. It is organized into three layers:
@@ -133,13 +143,7 @@ specs/
 
 ### dataflow-cv Skill: Public Surface & Rebase Procedure
 
-The dataflow-cv skill (claude-skills repo) documents only the **public surface** — internal implementation details (handler state, converter internals) never flow in; only user-visible behavior does. Authoritative sources per layer:
-
-| Layer | Authoritative source |
-|-------|---------------------|
-| CLI structure (tree, flags) | `dataflow-cv <group> --help` runtime output |
-| Python API structure | `__all__` in `dataflow/__init__.py` + each module's `__init__.py` |
-| Behavior contracts (coords, validation, exit codes, metrics) | `specs/` + `docs/en|zh/` user manual |
+The dataflow-cv skill (claude-skills repo) documents only the [Public Surface](#public-surface) — internal implementation details (handler state, converter internals) never flow in; only user-visible behavior does.
 
 **Skill rebase procedure** (every release that changes the CLI/API surface): ① run each group's `--help` to capture the real tree/flags → ② diff the skill's Python API section against the `__all__` exports → ③ walk CHANGELOG feat/fix entries into the behavior layer → ④ spot-check `docs/api.md` signatures against the code, writing drift back into the docs.
 
@@ -604,4 +608,4 @@ Test data lives in `assets/test_data/`, organized by format (det/seg) and annota
 41. **Evaluate `validate_inputs` raises with all errors**: All validation errors collected and raised together via `ValueError("\n".join(errors))`. `evaluate()` catches this and splits into individual `result.errors` entries — all problems visible in log and programmatic output.
 42. **Deleted exception classes**: `ParameterError`, `OutputError`, `SystemError` no longer exist. Use `InputError` (exit 2) and `RuntimeCLIError` (exit 4).
 43. **Auto-generated class files cleaned up at exit**: `_auto_generate_class_file()` registers temp `classes.txt` for cleanup via `atexit`. Do not add manual cleanup in callers.
-44. **dataflow-cv skill version sync after release**: after each release that changes the CLI/API surface, sync the pinned version in the Step 0 gate of `plugins/dataflow/skills/dataflow-cv/SKILL.md` (claude-skills repo — the skill pins major.minor, patch tolerated; bump `plugins/dataflow/.claude-plugin/plugin.json` to match), and mirror any API changes into `docs/en/api.md` + `docs/zh/api.md` (both are user-facing API references that must stay current); public-surface sources and the rebase procedure live in the Specifications section.
+44. **dataflow-cv skill version sync after release**: after each release that changes the CLI/API surface, sync the pinned version in the Step 0 gate of `plugins/dataflow/skills/dataflow-cv/SKILL.md` (claude-skills repo — the skill pins major.minor, patch tolerated; bump `plugins/dataflow/.claude-plugin/plugin.json` to match), and mirror any API changes into `docs/en/api.md` + `docs/zh/api.md` (both are user-facing API references that must stay current); the public-surface definition lives in the Public Surface section, the rebase procedure in the Specifications section.
