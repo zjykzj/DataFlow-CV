@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-11-28
+
 ### Changed
 
 - **README slogan gains a subline**: the tagline blockquote now states that DataFlow-CV works with ground-truth labels and model predictions alike, from the command line or Python API — moved from the intro paragraph and mirrored in the Chinese README.
